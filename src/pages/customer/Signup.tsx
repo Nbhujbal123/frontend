@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import axios from 'axios'
 import { FaUser, FaEnvelope, FaLock, FaEye, FaEyeSlash, FaPhone, FaChevronLeft } from 'react-icons/fa'
 
-const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api/auth`
+const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api/auth/`
 
 interface SignupProps {
   onClose: () => void
@@ -169,7 +169,7 @@ const Signup: React.FC<SignupProps> = ({ onClose, onSwitchToLogin, onSignup }) =
     if (!validateForm()) return
     setIsLoading(true)
     try {
-      const res = await axios.post(`${API_BASE_URL}/signup`, formData)
+      const res = await axios.post(`${API_BASE_URL}api/signup`, formData)
       alert(res.data.message || 'OTP sent to your email')
       setShowOTPVerification(true)
     } catch (err: any) {
@@ -195,7 +195,7 @@ const Signup: React.FC<SignupProps> = ({ onClose, onSwitchToLogin, onSignup }) =
 
   const handleOTPResend = async () => {
     try {
-      const res = await axios.post(`${API_BASE_URL}/signup`, formData)
+      const res = await axios.post(`${API_BASE_URL}api/signup`, formData)
       alert(res.data.message || 'OTP resent to your email')
     } catch (err: any) {
       alert(err.response?.data?.message || 'Failed to resend OTP')
